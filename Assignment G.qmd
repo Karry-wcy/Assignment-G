@@ -1,0 +1,32 @@
+---
+title: "Assignment G"
+format: html
+editor: visual
+---
+
+```{r}
+library(tidyverse)
+
+url <- "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-10-28/prizes.csv"
+prizes <- read_csv(url)
+
+
+```
+
+```{r}
+prizes_clean <- prizes %>%
+  filter(!is.na(name)) %>%
+  mutate(
+    gender = case_when(
+      gender %in% c("man", "male") ~ "Male",
+      gender %in% c("woman", "female") ~ "Female",
+      TRUE ~ "Other/Unknown"
+    )
+  )
+head(prizes_clean)
+```
+
+```{r}
+write_csv(prizes_clean, "cleaned_prizes.csv")
+```
+
